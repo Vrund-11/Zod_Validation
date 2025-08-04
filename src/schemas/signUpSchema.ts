@@ -13,10 +13,13 @@ const passwordValidation = z.string()
     .regex(/[0-9]/, "Password must contain at least one number")
     .regex(/[\W_]/, "Password must contain at least one special character");
 
-const signUpSchema = z.object({
+const emailValidation = z.string()
+    .email({message :"Invalid email format"})
+
+ export const signUpSchema = z.object({
     username: usernameValidation,
-    email: z.string().email(),
+    email: emailValidation,
     password: passwordValidation,
 });
 
-export default signUpSchema;
+
